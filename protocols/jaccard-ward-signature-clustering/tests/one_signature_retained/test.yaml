@@ -1,0 +1,30 @@
+name: one_signature_retained
+description: Three signatures of which only one is retained by the Jaccard step, leaving nothing to cluster.
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_fewer_than_two_signatures
+    outcome: refused
+    expected_absent:
+    - similarity
+    - signature_length
+    - n_retained
+    - n_removed
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: fewer than two
+  - label: refused_for_only_one_signature
+    outcome: refused
+    expected_absent:
+    - similarity
+    - signature_length
+    - n_retained
+    - n_removed
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: only one

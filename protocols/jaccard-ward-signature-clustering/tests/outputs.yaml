@@ -1,0 +1,7 @@
+similarity: mapping
+signature_length: mapping
+n_retained: number
+n_removed: number
+merge_heights: list
+cophenetic_distance: mapping
+tie_occurred: boolean
