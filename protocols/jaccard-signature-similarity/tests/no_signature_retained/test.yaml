@@ -1,0 +1,13 @@
+name: no_signature_retained
+description: Two signatures neither of which has two distinct genera after harmonization.
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+expected_outputs:
+  similarity: {}
+  signature_length: {S5: 1, S6: 0}
+  n_retained: 0
+  n_removed: 2
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

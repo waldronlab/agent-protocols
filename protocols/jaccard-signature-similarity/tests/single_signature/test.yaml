@@ -1,0 +1,14 @@
+name: single_signature
+description: Three signatures of which only one has at least two distinct genera after harmonization.
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+expected_outputs:
+  similarity:
+    S1: {S1: 1.0}
+  signature_length: {S1: 3, S5: 1, S6: 0}
+  n_retained: 1
+  n_removed: 2
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

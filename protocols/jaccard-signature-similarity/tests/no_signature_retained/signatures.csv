@@ -1,0 +1,3 @@
+signature_id,study_id,experiment_id,direction,taxa
+S5,study_C,exp_1,increased,Escherichia coli; Lachnospiraceae
+S6,study_C,exp_1,decreased,Lachnospiraceae; Christensenella minuta

@@ -1,0 +1,7 @@
+signature_id,study_id,experiment_id,direction,taxa
+S1,study_A,exp_1,increased,Bacteroides fragilis; Bacteroides thetaiotaomicron; Escherichia coli; Klebsiella pneumoniae
+S2,study_A,exp_1,decreased,Faecalibacterium prausnitzii; Roseburia intestinalis; Blautia obeum; Lachnospiraceae
+S3,study_B,exp_1,increased,Bacteroides; Escherichia coli; Streptococcus salivarius; Veillonella parvula; Akkermansia muciniphila
+S4,study_B,exp_1,decreased,Faecalibacterium prausnitzii; Roseburia intestinalis; Blautia obeum; Akkermansia muciniphila; Bifidobacterium longum
+S5,study_C,exp_1,increased,Escherichia coli; Lachnospiraceae
+S6,study_C,exp_1,decreased,Lachnospiraceae; Christensenella minuta
