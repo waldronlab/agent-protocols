@@ -1,0 +1,16 @@
+name: minimum_length_four
+description: Jaccard similarity at genus rank keeping only signatures with at least four distinct genera.
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+  minimum_signature_length: 4
+expected_outputs:
+  similarity:
+    S3: {S3: 1.0, S4: 0.1111111111111111}
+    S4: {S3: 0.1111111111111111, S4: 1.0}
+  signature_length: {S1: 3, S2: 3, S3: 5, S4: 5, S5: 1, S6: 0}
+  n_retained: 2
+  n_removed: 4
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

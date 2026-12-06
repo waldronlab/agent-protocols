@@ -1,0 +1,19 @@
+name: value_above_one
+description: A symmetric similarity matrix with one pair at 1.2.
+inputs:
+  similarity: {path: similarity.csv}
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_out_of_range
+    outcome: refused
+    expected_absent: &id001
+    - n_signatures
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: range
+  - label: refused_for_value_named
+    outcome: refused
+    expected_absent: *id001
+    expected_reason: '1.2'

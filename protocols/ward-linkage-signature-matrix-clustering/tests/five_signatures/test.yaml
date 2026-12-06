@@ -1,0 +1,17 @@
+name: five_signatures
+description: Ward clustering of a five-signature Jaccard similarity matrix in which a merged cluster joins a single signature.
+inputs:
+  similarity: {path: similarity.csv}
+expected_outputs:
+  n_signatures: 5
+  merge_heights: [0.5, 0.6, 0.7995369030002676, 1.179120042266297]
+  cophenetic_distance:
+    S1: {S1: 0.0, S2: 1.179120042266297, S3: 0.6, S4: 1.179120042266297, S5: 0.7995369030002676}
+    S2: {S1: 1.179120042266297, S2: 0.0, S3: 1.179120042266297, S4: 0.5, S5: 1.179120042266297}
+    S3: {S1: 0.6, S2: 1.179120042266297, S3: 0.0, S4: 1.179120042266297, S5: 0.7995369030002676}
+    S4: {S1: 1.179120042266297, S2: 0.5, S3: 1.179120042266297, S4: 0.0, S5: 1.179120042266297}
+    S5: {S1: 0.7995369030002676, S2: 1.179120042266297, S3: 0.7995369030002676, S4: 1.179120042266297, S5: 0.0}
+  tie_occurred: false
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

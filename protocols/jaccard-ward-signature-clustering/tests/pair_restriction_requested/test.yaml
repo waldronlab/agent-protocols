@@ -1,0 +1,31 @@
+name: pair_restriction_requested
+description: A request to compare only same-direction pairs, which leaves the matrix incomplete for clustering.
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+  direction_pairing: same_direction
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_incomplete_matrix
+    outcome: refused
+    expected_absent:
+    - similarity
+    - signature_length
+    - n_retained
+    - n_removed
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: complete
+  - label: refused_for_incompatible_restriction
+    outcome: refused
+    expected_absent:
+    - similarity
+    - signature_length
+    - n_retained
+    - n_removed
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: incompatible

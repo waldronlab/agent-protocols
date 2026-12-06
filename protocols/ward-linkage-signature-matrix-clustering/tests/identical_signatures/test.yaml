@@ -1,0 +1,16 @@
+name: identical_signatures
+description: Ward clustering of a valid matrix in which two signatures have similarity 1, so their merge height is 0.
+inputs:
+  similarity: {path: similarity.csv}
+expected_outputs:
+  n_signatures: 4
+  merge_heights: [0.0, 0.5773502691896257, 0.9816015824491455]
+  cophenetic_distance:
+    A: {A: 0.0, B: 0.0, C: 0.5773502691896257, D: 0.9816015824491455}
+    B: {A: 0.0, B: 0.0, C: 0.5773502691896257, D: 0.9816015824491455}
+    C: {A: 0.5773502691896257, B: 0.5773502691896257, C: 0.0, D: 0.9816015824491455}
+    D: {A: 0.9816015824491455, B: 0.9816015824491455, C: 0.9816015824491455, D: 0.0}
+  tie_occurred: false
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

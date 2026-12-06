@@ -1,0 +1,27 @@
+name: family_rank
+description: Six signatures harmonized to family rank, then Ward on the five retained signatures.
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+  taxonomic_rank: family
+expected_outputs:
+  similarity:
+    S1: {S1: 1.0, S2: 0.0, S3: 0.4, S4: 0.0, S5: 0.3333333333333333}
+    S2: {S1: 0.0, S2: 1.0, S3: 0.0, S4: 0.5, S5: 0.3333333333333333}
+    S3: {S1: 0.4, S2: 0.0, S3: 1.0, S4: 0.125, S5: 0.16666666666666666}
+    S4: {S1: 0.0, S2: 0.5, S3: 0.125, S4: 1.0, S5: 0.2}
+    S5: {S1: 0.3333333333333333, S2: 0.3333333333333333, S3: 0.16666666666666666, S4: 0.2, S5: 1.0}
+  signature_length: {S1: 2, S2: 2, S3: 5, S4: 4, S5: 2, S6: 1}
+  n_retained: 5
+  n_removed: 1
+  merge_heights: [0.5, 0.6, 0.7995369030002676, 1.179120042266297]
+  cophenetic_distance:
+    S1: {S1: 0.0, S2: 1.179120042266297, S3: 0.6, S4: 1.179120042266297, S5: 0.7995369030002676}
+    S2: {S1: 1.179120042266297, S2: 0.0, S3: 1.179120042266297, S4: 0.5, S5: 1.179120042266297}
+    S3: {S1: 0.6, S2: 1.179120042266297, S3: 0.0, S4: 1.179120042266297, S5: 0.7995369030002676}
+    S4: {S1: 1.179120042266297, S2: 0.5, S3: 1.179120042266297, S4: 0.0, S5: 1.179120042266297}
+    S5: {S1: 0.7995369030002676, S2: 1.179120042266297, S3: 0.7995369030002676, S4: 1.179120042266297, S5: 0.0}
+  tie_occurred: false
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

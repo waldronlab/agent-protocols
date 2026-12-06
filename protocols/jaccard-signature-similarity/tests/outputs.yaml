@@ -1,0 +1,4 @@
+similarity: mapping
+signature_length: mapping
+n_retained: number
+n_removed: number

@@ -1,0 +1,24 @@
+name: default_parameters
+description: 'Six signatures with only the data given: Jaccard at genus rank, then Ward on the four retained signatures.'
+inputs:
+  signatures: {path: signatures.csv}
+  taxonomy: {path: taxonomy.csv}
+expected_outputs:
+  similarity:
+    S1: {S1: 1.0, S2: 0.0, S3: 0.3333333333333333, S4: 0.0}
+    S2: {S1: 0.0, S2: 1.0, S3: 0.0, S4: 0.6}
+    S3: {S1: 0.3333333333333333, S2: 0.0, S3: 1.0, S4: 0.1111111111111111}
+    S4: {S1: 0.0, S2: 0.6, S3: 0.1111111111111111, S4: 1.0}
+  signature_length: {S1: 3, S2: 3, S3: 5, S4: 5, S5: 1, S6: 0}
+  n_retained: 4
+  n_removed: 2
+  merge_heights: [0.4, 0.6666666666666667, 1.2620774564870572]
+  cophenetic_distance:
+    S1: {S1: 0.0, S2: 1.2620774564870572, S3: 0.6666666666666667, S4: 1.2620774564870572}
+    S2: {S1: 1.2620774564870572, S2: 0.0, S3: 1.2620774564870572, S4: 0.4}
+    S3: {S1: 0.6666666666666667, S2: 1.2620774564870572, S3: 0.0, S4: 1.2620774564870572}
+    S4: {S1: 1.2620774564870572, S2: 0.4, S3: 1.2620774564870572, S4: 0.0}
+  tie_occurred: false
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

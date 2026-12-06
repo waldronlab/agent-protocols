@@ -1,7 +1,7 @@
 ---
 name: "ward-linkage-signature-matrix-clustering"
 description: "Cluster and display a signature similarity matrix using Ward minimum-variance hierarchical linkage."
-version: "1.0.0"
+version: "1.1.0"
 authors:
   - name: "Otto Infield-Harm"
     orcid: "0009-0009-8629-6124"
@@ -13,7 +13,7 @@ reviews:
     date: "2026-10-17"
     protocol_version: "1.0.0"
     status: "approved"
-date: "2026-10-06"
+date: "2026-12-06"
 status: draft
 type: "atomic"
 
@@ -105,7 +105,11 @@ distances and produces a different hierarchy from the same input.
 
 Break ties with `tie_rule`. Record the linkage method, the tie rule, whether
 any tie occurred, the merge sequence with its heights, the leaf order of the
-resulting dendrogram, and the software and version used.
+resulting dendrogram, the cophenetic distance between every pair of
+signatures, and the software and version used. The cophenetic distance of a
+pair is the height of the merge that first joins them, and of a signature
+with itself is 0. Unlike the leaf order, it does not depend on how the
+dendrogram is drawn.
 
 The dendrogram represents the sequence and relative objective cost of the
 merges. A branch groups signatures according to the supplied distances; it
@@ -136,6 +140,7 @@ Produce:
 - the original similarity matrix with rows and columns in the recorded Ward
   leaf order;
 - the Ward dendrogram and its merge heights or objective increases;
+- the cophenetic distance matrix;
 - annotation tracks joined to the same ordered signature identifiers; and
 - the recorded input checks, clustering parameters, tie rule, and any
   discrete cluster-cut rule.
@@ -169,6 +174,14 @@ must be specified separately.
 
 ## History & Reviews
 <!-- Newest versions at the top -->
+
+### Version 1.1.0 (2026-12-06)
+
+#### Changes
+- Record the cophenetic distance between every pair of signatures, in Step 2 and in Output. It identifies the hierarchy without depending on the leaf order, so tests can check it.
+
+#### Reviews
+*No reviews yet.*
 
 ### Version 1.0.0 (2026-10-06)
 

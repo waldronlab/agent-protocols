@@ -1,0 +1,4 @@
+signature_id,study_id,experiment_id,direction,taxa
+S1,study_A,exp_1,increased,Bacteroides fragilis; Bacteroides thetaiotaomicron; Escherichia coli; Klebsiella pneumoniae
+S5,study_C,exp_1,increased,Escherichia coli; Lachnospiraceae
+S6,study_C,exp_1,decreased,Lachnospiraceae; Christensenella minuta

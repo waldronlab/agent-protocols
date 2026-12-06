@@ -1,0 +1,15 @@
+name: asymmetric_matrix
+description: A similarity matrix whose entries for one pair differ between the two triangles.
+inputs:
+  similarity: {path: similarity.csv}
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_asymmetry
+    outcome: refused
+    expected_absent:
+    - n_signatures
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: symmetric
