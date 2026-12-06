@@ -1,0 +1,4 @@
+n_signatures: number
+merge_heights: list
+cophenetic_distance: mapping
+tie_occurred: boolean

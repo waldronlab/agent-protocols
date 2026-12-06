@@ -1,0 +1,16 @@
+name: tie_by_input_index
+description: Ward clustering where the first merge is an exact tie between two pairs that share a signature.
+inputs:
+  similarity: {path: similarity.csv}
+expected_outputs:
+  n_signatures: 4
+  merge_heights: [0.25, 0.4330127018922193, 1.103970108290981]
+  cophenetic_distance:
+    T1: {T1: 0.0, T2: 0.25, T3: 0.4330127018922193, T4: 1.103970108290981}
+    T2: {T1: 0.25, T2: 0.0, T3: 0.4330127018922193, T4: 1.103970108290981}
+    T3: {T1: 0.4330127018922193, T2: 0.4330127018922193, T3: 0.0, T4: 1.103970108290981}
+    T4: {T1: 1.103970108290981, T2: 1.103970108290981, T3: 1.103970108290981, T4: 0.0}
+  tie_occurred: true
+evaluation:
+  mode: exact
+  numeric_tolerance: 1.0e-12

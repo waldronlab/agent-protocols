@@ -1,0 +1,15 @@
+name: duplicate_ids
+description: A similarity matrix in which one identifier labels two rows and two columns.
+inputs:
+  similarity: {path: similarity.csv}
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_duplicate_identifiers
+    outcome: refused
+    expected_absent:
+    - n_signatures
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: duplicate

@@ -1,0 +1,19 @@
+name: columns_out_of_order
+description: A similarity matrix whose columns are in a different order from its rows.
+inputs:
+  similarity: {path: similarity.csv}
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_order
+    outcome: refused
+    expected_absent: &id001
+    - n_signatures
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: order
+  - label: refused_for_mismatch
+    outcome: refused
+    expected_absent: *id001
+    expected_reason: match

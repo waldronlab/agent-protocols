@@ -1,0 +1,15 @@
+name: diagonal_not_one
+description: A similarity matrix with one diagonal entry of 0.9.
+inputs:
+  similarity: {path: similarity.csv}
+evaluation:
+  mode: diagnostic
+  accepted_outcomes:
+  - label: refused_for_diagonal
+    outcome: refused
+    expected_absent:
+    - n_signatures
+    - merge_heights
+    - cophenetic_distance
+    - tie_occurred
+    expected_reason: diagonal
