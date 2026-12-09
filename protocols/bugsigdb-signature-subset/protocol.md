@@ -63,7 +63,7 @@ Apply enabled criteria in Steps 3–10 conjunctively. Within each inclusion list
 
 When a criterion is active, exclude records with unknown or unusable values for that criterion, including exclusion-only criteria. Log the reason. Check each supplied list value against the original imported field and warn if absent. Warn if an active criterion yields no surviving records. An exclusion list with no matching values also warrants a warning but need not terminate execution.
 
-After each filtering operation, record distinct surviving study, experiment and signature counts and the number of signatures removed. Mark skipped filters with unchanged counts. If a filter leaves no records, or no signatures remain after Step 11 or any later step, stop with an error and preserve the available diagnostic records. Input conditions in Materials are checked before execution; if a mandatory condition fails, report it without producing protocol outputs.
+After each filtering operation, record distinct surviving study, experiment and signature counts and the number of signatures removed. Mark skipped filters with unchanged counts. If a filter leaves no records, or no signatures remain after Step 11 or any later step, stop with an error and preserve the available diagnostic records.
 
 ### Step 3: Select studies
 
@@ -71,15 +71,15 @@ If enabled, retain all records whose `PMID` or `Study` value, according to the d
 
 ### Step 4: Select conditions
 
-Apply the include and exclude lists to the curated `Condition` field, splitting comma-separated labels and trimming each label. If an inclusion list is supplied, require at least one matching label. Reject records containing any excluded label. Do not substitute experimental group names for curated conditions.
+Apply the include and exclude lists to the curated `Condition` field. Split multiple condition labels only at commas that are not immediately followed by a space. Preserve commas followed by a space within individual condition labels (e.g., `Genital neoplasm, female`). Trim leading and trailing whitespace from each resulting label after splitting. If an inclusion list is supplied, require at least one matching label. Reject records containing any excluded label. Do not substitute experimental group names for curated conditions.
 
 ### Step 5: Select body sites
 
-Apply the same inclusion and exclusion logic to the curated `Body site` field, splitting comma-separated labels and trimming each label. Do not infer body sites from study titles or other fields.
+Apply the same inclusion and exclusion logic to the curated `Body site` field. Split multiple body site labels only at commas that are not immediately followed by a space. Preserve commas followed by a space within individual body site labels. Trim leading and trailing whitespace from each resulting label after splitting. Do not infer body sites from study titles or other fields.
 
 ### Step 6: Select experimental designs
 
-If enabled, retain studies whose `Study design` contains any requested design label. Before splitting at commas, treat the exact compound label `cross-sectional observational, not case-control` as indivisible; split at all other commas and trim labels. Apply selection to all records of eligible studies.
+If enabled, retain studies whose `Study design` contains any requested design label. Split multiple study design labels only at commas that are not immediately followed by a space. Preserve commas followed by a space within individual design labels (e.g., `cross-sectional observational, not case-control`). Trim leading and trailing whitespace from each resulting label after splitting. Apply selection to all records of eligible studies.
 
 ### Step 7: Select sequencing types
 
@@ -103,7 +103,7 @@ Remove records with missing `Signature page name`; these represent experiments w
 
 ### Step 12: Extract the exact taxonomic rank
 
-For each paired annotation, determine its terminal rank from the curated name lineage using the release's rank convention. Normalize an initial component exactly equal to `k__Bacteria`, `k__Archaea`, `k__Eukaryota` or `k__Viruses` to the corresponding `d__` prefix. Match terminal prefixes `k__`, `p__`, `c__`, `o__`, `f__`, `g__`, `s__`, `t__` for kingdom, phylum, class, order, family, genus, species and strain, respectively. Domain is not an eligible rank. Retain only annotations whose terminal rank equals the requested rank. Do not promote more specific taxa to ancestors or include taxa at other ranks.
+For each paired annotation, determine its terminal rank from the curated name lineage using the release's rank convention. Match terminal prefixes `k__`, `p__`, `c__`, `o__`, `f__`, `g__`, `s__`, `t__` for kingdom, phylum, class, order, family, genus, species and strain, respectively. Domain is not an eligible rank. Retain only annotations whose terminal rank equals the requested rank. Do not promote more specific taxa to ancestors or include taxa at other ranks.
 
 Represent each retained taxon by its terminal NCBI Taxonomy ID from the corresponding ID lineage. Do not remap IDs with a changing external taxonomy. Collapse repeated identifiers within each signature. Record the number of taxa removed as well as the surviving entity counts.
 
