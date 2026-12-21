@@ -67,9 +67,9 @@ protocol_citation: "10.5281/zenodo.22731694"   # this repository's concept DOI
 ```
 
 Repeating `collection_doi` here is how a protocol states "published here" rather than leaving a gap a
-reader has to interpret. Reach for it only after looking for the paper and concluding there is none: no
-protocol in this repository needs it today, `independent-filtering-variance` included — it encodes what
-Bourgon 2010 describes, so Bourgon is the answer.
+reader has to interpret. Reach for it only after looking for the paper and concluding there is none.
+Today only `jaccard-ward-signature-clustering` does. `independent-filtering-variance` does not: it encodes
+what Bourgon 2010 describes, so Bourgon is the answer.
 
 Use the concept DOI, not a version DOI. A version DOI would name the exact bytes, but you cannot write
 the DOI of a release that does not exist yet.
