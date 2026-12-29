@@ -1,7 +1,7 @@
 ---
 name: "ward-linkage-signature-matrix-clustering"
 description: "Cluster and display a signature similarity matrix using Ward minimum-variance hierarchical linkage."
-version: "1.1.0"
+version: "1.1.1"
 authors:
   - name: "Otto Infield-Harm"
     orcid: "0009-0009-8629-6124"
@@ -13,7 +13,7 @@ reviews:
     date: "2026-10-17"
     protocol_version: "1.0.0"
     status: "approved"
-date: "2026-12-06"
+date: "2026-12-20"
 status: draft
 type: "atomic"
 
@@ -139,7 +139,7 @@ Produce:
 
 - the original similarity matrix with rows and columns in the recorded Ward
   leaf order;
-- the Ward dendrogram and its merge heights or objective increases;
+- the Ward dendrogram and its merge heights, as distances (Step 2);
 - the cophenetic distance matrix;
 - annotation tracks joined to the same ordered signature identifiers; and
 - the recorded input checks, clustering parameters, tie rule, and any
@@ -174,6 +174,14 @@ must be specified separately.
 
 ## History & Reviews
 <!-- Newest versions at the top -->
+
+### Version 1.1.1 (2026-12-20)
+
+#### Changes
+- Output: report merge heights as distances, as Step 2 says. Output also allowed objective increases, which differ (0.08 against a height of 0.4 in the `four_signatures` test).
+
+#### Reviews
+*No reviews yet.*
 
 ### Version 1.1.0 (2026-12-06)
 

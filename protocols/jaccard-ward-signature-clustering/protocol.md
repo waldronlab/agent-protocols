@@ -1,11 +1,11 @@
 ---
 name: jaccard-ward-signature-clustering
 description: Calculate Jaccard similarity between microbial signatures at one taxonomic rank, then cluster them by Ward linkage on one minus that similarity.
-version: 1.0.1
+version: 1.0.2
 authors:
   - name: Otto Infield-Harm
     orcid: 0009-0009-8629-6124
-date: 2026-12-08
+date: 2026-12-20
 status: draft
 
 license: CC-BY-4.0
@@ -24,7 +24,7 @@ protocols_used:
     version: 1.0.0
   - name: ward-linkage-signature-matrix-clustering
     repository: waldronlab/agent-protocols
-    version: 1.1.0
+    version: 1.1.1
 key_packages: []
 category: "Statistical Analysis"
 tags: [jaccard, similarity, signatures, clustering, hierarchical-clustering, composite]
@@ -94,6 +94,14 @@ only.
 
 ## History & Reviews
 <!-- Newest versions at the top -->
+
+### Version 1.0.2 (2026-12-20)
+
+#### Changes
+- Pin `ward-linkage-signature-matrix-clustering` 1.1.1, which reports merge heights only as distances.
+
+#### Reviews
+*No reviews yet.*
 
 ### Version 1.0.1 (2026-12-08)
 

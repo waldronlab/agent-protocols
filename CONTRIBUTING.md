@@ -30,6 +30,8 @@ Open a pull request. **You can rely on CI for validation.** The repository's aut
 ## Changing an existing protocol
 Bump `version:` and `date:`, and add a matching entry at the **top** of `## History & Reviews` with the same version and date. The validator enforces that the top entry agrees with the frontmatter.
 
+If a composite in this repository lists the protocol in `protocols_used`, update its pin to the new version and bump the composite the same way. The pin is exact, so the validator rejects a stale one. The standard's `update-protocol` skill does both.
+
 ## Recording a review
 A review is recorded twice, and the two must agree: a `**Review by <Name>**` block under the version that was reviewed, and an entry in the frontmatter `reviews:` array whose `protocol_version` is that version. The validator compares the date, status, and ORCID across both. A review applies to the version it was given for. Do not move an existing review onto a new release.
 
